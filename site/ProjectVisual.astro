@@ -4,7 +4,7 @@ import Arrow from './Arrow.astro';
 interface Props { kind: Project['kind']; }
 const { kind } = Astro.props as Props;
 ---
-<div class="visual" data-kind={kind}>
+<div class="visual" data-kind={kind} style={`view-transition-name: visual-${kind}`}>
   <div class="mock-window" aria-hidden="true">
     <div class="mock-bar">
       <svg width="30" height="8" viewBox="0 0 30 8" fill="#727b8b"><circle cx="4" cy="4" r="3"/><circle cx="15" cy="4" r="3"/><circle cx="26" cy="4" r="3"/></svg>

@@ -1,17 +1,16 @@
 ---
 import type { Project } from './projects';
 import ProjectVisual from './ProjectVisual.astro';
-import Arrow from './Arrow.astro';
 interface Props { project: Project; }
 const { project } = Astro.props as Props;
 ---
-<article class="project-card" aria-labelledby={`project-${project.slug}`}>
+<article class="project-card" data-project={project.kind} aria-labelledby={`project-${project.slug}`}>
   <ProjectVisual kind={project.kind} />
   <div class="project-copy">
-    <div class="project-topline"><span class="eyebrow" lang="en">{project.number} / {project.category}</span><span class="badge">{project.status}</span></div>
-    <h3 id={`project-${project.slug}`}><a href={`/projects/${project.slug}/`}>{project.title}</a></h3>
-    <p>{project.summary}</p>
+    <div class="project-topline"><span class="eyebrow" lang="en">{project.number} / {project.category}</span></div>
+    <h3 id={`project-${project.slug}`}><a class="card-link" href={`/projects/${project.slug}/`}>{project.title}</a></h3>
+    <p class="project-summary">{project.cardSummary}</p>
+    <p class="project-role">{project.role}</p>
     <ul class="tags" aria-label="프로젝트 분야">{project.tags.map((tag) => <li>{tag}</li>)}</ul>
-    <a class="project-link" href={`/projects/${project.slug}/`}>프로젝트 살펴보기<span class="sr-only">: {project.title}</span><Arrow /></a>
   </div>
 </article>
