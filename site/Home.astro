@@ -1,0 +1,59 @@
+---
+import Layout from './Layout.astro';
+import Arrow from './Arrow.astro';
+import ProjectCard from './ProjectCard.astro';
+import { projects, githubUrl } from './projects';
+---
+<Layout>
+  <div class="shell">
+    <section class="hero" aria-labelledby="intro-title">
+      <div>
+        <p class="eyebrow accent" lang="en">LEE CHANG HYUN / SOFTWARE DEVELOPER</p>
+        <h1 id="intro-title">서비스를 만들고,<br /><span class="soft">AI로 확장합니다.</span></h1>
+        <p class="hero-intro">커머스 서비스와 AI 에이전트, 개발 작업공간.<br class="hidden sm:block" /> 문제를 구조화하고, 실제로 작동하는 제품으로 연결합니다.</p>
+        <div class="hero-actions flex flex-wrap items-center gap-3">
+          <a class="button button-primary" href="#projects">프로젝트 보기<Arrow /></a>
+          <a class="button" href="#about">개발자 소개</a>
+        </div>
+        <p class="hero-name">이창현 <span class="mx-2" aria-hidden="true">/</span> 서비스 구축 · AI 적용 · 개발 도구 설계</p>
+      </div>
+      <div class="hero-art" aria-label="세 프로젝트 분야">
+        <div class="map-title" lang="en"><span>FROM IDEA TO PRODUCT</span><span>SELECTED WORKS / 03</span></div>
+        {projects.map((project) => <a class="map-item" href={`/projects/${project.slug}/`}>
+          <span class="map-number">{project.number}</span>
+          <div><strong>{project.title}</strong><small lang="en">{project.category}</small></div>
+          <Arrow direction="diagonal" />
+        </a>)}
+        <div class="map-foot"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 3h10v10H3zM6 6h4v4H6z"/></svg><span lang="en">SYSTEMS. EXPERIENCES. TOOLS.</span></div>
+      </div>
+    </section>
+    <div class="scope-strip" aria-label="프로젝트 구성">
+      <div><span>01</span><strong>실제 비즈니스를 연결하는 서비스</strong></div>
+      <div><span>02</span><strong>대화로 확장하는 쇼핑 경험</strong></div>
+      <div><span>03</span><strong>개발의 흐름을 만드는 도구</strong></div>
+    </div>
+    <section id="projects" class="section" aria-labelledby="projects-title">
+      <div class="section-heading">
+        <div><p class="eyebrow" lang="en">SELECTED PROJECTS / 01—03</p><h2 id="projects-title">세 가지 분야, 하나의 관점.</h2></div>
+        <p class="section-note">서비스를 구현하고, 경험을 확장하고, 작업의 흐름을 다듬습니다. 각 프로젝트의 역할과 구현 이야기를 소개합니다.</p>
+      </div>
+      <div class="project-list">{projects.map((project) => <ProjectCard project={project} />)}</div>
+    </section>
+    <section id="about" class="section about" aria-labelledby="about-title">
+      <div>
+        <p class="eyebrow" lang="en">ABOUT / MY APPROACH</p>
+        <h2 id="about-title">경험을 구조로,<br />구조를 제품으로.</h2>
+        <p class="about-intro">안녕하세요. 이창현입니다.<br />복잡한 요구사항을 작은 단위로 나누고, 자동화와 검증을 통해 안정적인 결과로 연결하는 작업을 좋아합니다.</p>
+      </div>
+      <div>
+        <div class="experience-row"><span>01</span><div><h3>비즈니스의 전체 흐름을 이해합니다.</h3><p>실제 커머스 사업에서 PL급 역할로 참여하고 있습니다. 고객 앱, 운영 어드민, 외부 시스템이 연결되는 서비스 경험을 쌓고 있습니다.</p></div></div>
+        <div class="experience-row"><span>02</span><div><h3>실무 경험을 새로운 구현으로 이어갑니다.</h3><p>여러 업종의 쇼핑몰 채팅 에이전트를 개발했습니다. 그 경험을 바탕으로 공개용 에이전트 데모를 독립 구현할 계획입니다.</p></div></div>
+        <div class="experience-row"><span>03</span><div><h3>제품을 만드는 도구도 만듭니다.</h3><p>Agent Factory를 통해 에이전트 기반 개발 작업공간과 인터페이스를 설계하고 개발합니다.</p></div></div>
+      </div>
+    </section>
+    <section id="contact" class="contact" aria-labelledby="contact-title">
+      <div><p class="eyebrow" lang="en">CONTACT / FIND ME ONLINE</p><h2 id="contact-title">다음 이야기는, GitHub에서.</h2><p>코드와 개발 기록은 GitHub 프로필에서 확인해 주세요.</p></div>
+      <a class="button" href={githubUrl} rel="noreferrer">GitHub 프로필 방문<Arrow direction="diagonal" /></a>
+    </section>
+  </div>
+</Layout>

@@ -1,0 +1,41 @@
+---
+import './global.css';
+import Arrow from './Arrow.astro';
+import { githubUrl } from './projects';
+interface Props { title?: string; description?: string; }
+const { title = '이창현 — 서비스와 AI를 만드는 개발자', description = '커머스 서비스, 쇼핑몰 AI 채팅 에이전트, Agent Factory. 이창현의 프로젝트와 개발 경험을 소개합니다.' } = Astro.props as Props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const projectPage = Astro.url.pathname.startsWith('/projects/');
+---
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0b0d12" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <link rel="canonical" href={canonical} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+    <header class="site-header">
+      <nav class="shell nav flex items-center justify-between gap-5" aria-label="주요 메뉴">
+        <a class="wordmark" href="/" aria-label="이창현 포트폴리오 홈">LCH<span>.</span></a>
+        <div class="flex items-center gap-5 sm:gap-8">
+          <a class="nav-link" href="/#projects" aria-current={projectPage ? 'page' : undefined}>프로젝트</a>
+          <a class="nav-link" href="/#about">소개</a>
+          <a class="nav-link" href="/#contact">연락</a>
+          <a class="nav-link nav-github inline-flex items-center gap-2" href={githubUrl} rel="noreferrer">GitHub<Arrow direction="diagonal" /></a>
+        </div>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer class="site-footer"><div class="shell"><span>© {new Date().getFullYear()} 이창현</span><span>서비스와 AI, 개발 도구를 만듭니다.</span><a href={githubUrl} rel="noreferrer">GitHub</a></div></footer>
+  </body>
+</html>

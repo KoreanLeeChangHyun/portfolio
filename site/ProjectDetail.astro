@@ -1,0 +1,42 @@
+---
+import Layout from './Layout.astro';
+import Arrow from './Arrow.astro';
+import ProjectVisual from './ProjectVisual.astro';
+import { projects, githubUrl } from './projects';
+import type { Project } from './projects';
+interface Props { project: Project; }
+export function getStaticPaths() {
+  return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+const { project } = Astro.props as Props;
+const nextProject = projects[(projects.findIndex((item) => item.slug === project.slug) + 1) % projects.length];
+---
+<Layout title={`${project.title} — 이창현 포트폴리오`} description={project.summary}>
+  <div class="shell">
+    <nav class="breadcrumb" aria-label="현재 위치"><a href="/#projects" class="inline-flex items-center gap-2"><Arrow direction="left" />전체 프로젝트</a><span aria-hidden="true">/</span><span>{project.number}</span></nav>
+    <header class="detail-hero">
+      <div class="flex flex-wrap items-center gap-4"><p class="eyebrow accent" lang="en">{project.number} / {project.category}</p><span class="badge">{project.status}</span></div>
+      <h1 class="detail-title">{project.title}</h1>
+      <p class="detail-subtitle">{project.subtitle}</p>
+      <ul class="tags detail-tags" aria-label="프로젝트 분야">{project.tags.map((tag) => <li>{tag}</li>)}</ul>
+    </header>
+    <figure class="detail-figure"><ProjectVisual kind={project.kind} /><figcaption class="figure-note">{project.publicNote}</figcaption></figure>
+    <div class="detail-content">
+      <div>
+        <section class="detail-section" aria-labelledby="overview-title"><h2 id="overview-title">프로젝트 개요</h2><p>{project.overview}</p></section>
+        <section class="detail-section" aria-labelledby="role-title"><h2 id="role-title">참여 역할</h2><ul class="role-list">{project.responsibilities.map((responsibility) => <li>{responsibility}</li>)}</ul></section>
+        <section class="detail-section" aria-labelledby="scope-title"><h2 id="scope-title">프로젝트 구성</h2><div class="scope-list">{project.scope.map((item) => <article class="scope-item"><h3>{item.title}</h3><p>{item.description}</p></article>)}</div></section>
+        <section class="detail-section" aria-labelledby="record-title"><h2 id="record-title">설계와 구현 이야기</h2><p>핵심 설계, 해결한 문제와 구현 결과는 공개 가능한 프로젝트 기록을 바탕으로 이곳에 추가할 예정입니다.</p></section>
+      </div>
+      <aside class="project-facts" aria-label="프로젝트 정보와 공개 링크">
+        <dl><dt>PROJECT</dt><dd>{project.title}</dd><dt>ROLE</dt><dd>{project.role}</dd><dt>STATUS</dt><dd>{project.status}</dd></dl>
+        <div class="availability">
+          {project.demoUrl ? <a class="button button-primary" href={project.demoUrl} rel="noreferrer">공개 데모 체험<Arrow direction="diagonal" /></a> : <p>공개 데모 링크는 준비 중입니다.</p>}
+          {project.codeUrl && <a class="button" href={project.codeUrl} rel="noreferrer">프로젝트 코드<Arrow direction="diagonal" /></a>}
+          <a class="button" href={githubUrl} rel="noreferrer">개발자 GitHub<Arrow direction="diagonal" /></a>
+        </div>
+      </aside>
+    </div>
+    <a class="next-project" href={`/projects/${nextProject.slug}/`}><div><p class="eyebrow" lang="en">NEXT PROJECT / {nextProject.number}</p><h2>{nextProject.title}</h2></div><Arrow /></a>
+  </div>
+</Layout>

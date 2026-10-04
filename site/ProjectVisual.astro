@@ -1,0 +1,46 @@
+---
+import type { Project } from './projects';
+import Arrow from './Arrow.astro';
+interface Props { kind: Project['kind']; }
+const { kind } = Astro.props as Props;
+---
+<div class="visual" data-kind={kind}>
+  <div class="mock-window" aria-hidden="true">
+    <div class="mock-bar">
+      <svg width="30" height="8" viewBox="0 0 30 8" fill="#727b8b"><circle cx="4" cy="4" r="3"/><circle cx="15" cy="4" r="3"/><circle cx="26" cy="4" r="3"/></svg>
+      <span>{kind === 'commerce' ? 'COMMERCE / ORDER FLOW' : kind === 'assistant' ? 'SHOPPING / CONVERSATION' : 'AGENT FACTORY / WORKSPACE'}</span>
+      <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="#727b8b"><rect x="2" y="2" width="12" height="12" rx="2"/><path d="M2 6h12"/></svg>
+    </div>
+    <div class="mock-content">
+      {kind === 'commerce' && <>
+        <div class="mock-eyebrow">APP + ADMIN + INTEGRATION</div>
+        <div class="mock-title">하나로 연결되는 주문 경험</div>
+        <div class="mock-product">
+          <div class="product-image"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 10h20l-2 17H8L6 10Z"/><path d="M11 12V9a5 5 0 0 1 10 0v3"/></svg></div>
+          <div><strong>샘플 상품</strong><p>소개용 주문 구성</p></div>
+          <span class="mock-state">ORDER #0001</span>
+        </div>
+        <div class="mock-steps"><span>상품</span><span>주문</span><span>결제</span><span>배송</span></div>
+        <div class="mock-footer"><span>고객 앱</span><strong>운영 어드민 · 외부 시스템</strong></div>
+      </>}
+      {kind === 'assistant' && <>
+        <div class="mock-eyebrow">CONVERSATIONAL EXPERIENCE</div>
+        <div class="mock-title">쇼핑의 다음 단계, 대화</div>
+        <div class="bubble bubble-user">선물할 상품을 찾고 있어요.</div>
+        <div class="mock-agent-label">SHOPPING ASSISTANT · 예시</div>
+        <div class="bubble bubble-agent">선호하는 상품과 예산을 알려 주세요.<div class="mock-product-options"><div class="mock-option"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M5 9h14v11H5zM3 6h18v3H3zM12 6v14M12 6C7 6 6 3 8 2c2-1 4 4 4 4Zm0 0s2-5 4-4c2 1 1 4-4 4Z"/></svg>샘플 상품 A</div><div class="mock-option"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M5 9h14v11H5zM3 6h18v3H3zM12 6v14M12 6C7 6 6 3 8 2c2-1 4 4 4 4Zm0 0s2-5 4-4c2 1 1 4-4 4Z"/></svg>샘플 상품 B</div></div></div>
+        <div class="mock-input"><span>소개용 대화 예시</span><Arrow /></div>
+      </>}
+      {kind === 'factory' && <>
+        <div class="board-header"><strong>Agent Factory<span class="accent">.</span></strong><span>PROJECT WORKSPACE</span></div>
+        <div class="board">
+          <div class="board-col"><p>Main</p><div class="task"><div class="task-label">PLAN</div><strong>프로젝트 소개 구성</strong><span>요청 정리</span></div></div>
+          <div class="board-col"><p>Work</p><div class="task"><div class="task-label">BUILD</div><strong>서비스 구현</strong><span>작업 진행</span></div><div class="task"><strong>인터페이스 구성</strong><span>작업 진행</span></div></div>
+          <div class="board-col"><p>Verification</p><div class="task"><div class="task-label">REVIEW</div><strong>결과 확인</strong><span>검토 준비</span></div></div>
+        </div>
+        <div class="mock-footer" style="margin-top: 15px;"><span>Codex · VS Code · Web</span><strong>하나의 개발 흐름</strong></div>
+      </>}
+    </div>
+  </div>
+  <span class="visual-caption">소개용 구성 예시 · 실제 서비스 화면이 아닙니다</span>
+</div>
