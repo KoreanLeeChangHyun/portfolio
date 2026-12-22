@@ -13,5 +13,5 @@
     "jsxImportSource": "astro"
   },
   "include": [".astro/types.d.ts", "site/**/*", "astro.config.mjs"],
-  "exclude": ["node_modules", "docs/artifact"]
+  "exclude": ["node_modules"]
 }

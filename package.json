@@ -9,7 +9,7 @@
     "check": "astro check",
     "build": "astro build && python3 -B scripts/export_portfolio_preview.py",
     "preview": "astro preview",
-    "check:links": "python3 -B scripts/check_site_links.py docs/artifact/portfolio-frame/build"
+    "check:links": "python3 -B scripts/check_site_links.py ../docs/artifact/portfolio-frame/build"
   },
   "dependencies": {
     "astro": "7.3.5",
