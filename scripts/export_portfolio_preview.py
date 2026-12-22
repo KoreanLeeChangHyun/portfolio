@@ -86,6 +86,5 @@ article{background:#13161d;border:1px solid #292e39;border-radius:10px;overflow:
 
 
 if __name__ == "__main__":
-    root = Path(__file__).resolve().parents[2]
-    artifact = root / "docs/artifact/portfolio-frame"
+    artifact = Path(__file__).resolve().parents[1] / "dist"
     export_previews(artifact / "build", artifact / "preview")

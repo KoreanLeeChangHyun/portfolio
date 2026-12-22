@@ -5,8 +5,8 @@ import { fileURLToPath } from 'node:url';
 export default defineConfig({
   site: 'https://lchserver.com',
   srcDir: fileURLToPath(new URL('./site/', import.meta.url)),
-  outDir: fileURLToPath(new URL('../docs/artifact/portfolio-frame/build/', import.meta.url)),
-  cacheDir: fileURLToPath(new URL('../docs/artifact/portfolio-frame/cache/', import.meta.url)),
+  outDir: fileURLToPath(new URL('./dist/build/', import.meta.url)),
+  cacheDir: fileURLToPath(new URL('./dist/cache/', import.meta.url)),
   output: 'static',
   trailingSlash: 'always',
   devToolbar: { enabled: false },
