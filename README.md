@@ -32,4 +32,3 @@ python3 -B -m unittest tests/site_links/test_check_site_links.py
 - 메인(`/`)과 프로젝트 상세(`/projects/commerce-platform/`, `/projects/shopping-assistant/`, `/projects/agent-factory/`), `404.html`을 생성합니다.
 - 프로젝트 시각 자료는 소개용 구성 예시입니다. 실무 프로젝트의 고객사명·회사 코드를 담지 않습니다.
 - 실제 화면·기술·성과는 확인된 공개 자료로 추가합니다. 체험·코드 주소는 `site/projects.ts`의 `demoUrl`·`codeUrl`에 실제 주소가 준비된 뒤 지정합니다.
-- 배포 방법은 [lchome 저장소의 `server/README.md`](https://github.com/KoreanLeeChangHyun/lchome/blob/main/server/README.md)에 있습니다.
